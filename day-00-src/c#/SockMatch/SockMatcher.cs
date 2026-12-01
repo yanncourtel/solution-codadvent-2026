@@ -34,5 +34,5 @@ public static class SockMatcher
         return score;
     }
 
-    public static bool IsPair(Sock a, Sock b) => ComputeCompatibilityScore(a, b) == PerfectMatchScore;
+    public static bool IsPair(Sock a, Sock b) => ComputeCompatibilityScore(a, b) >= PerfectMatchScore;
 }
