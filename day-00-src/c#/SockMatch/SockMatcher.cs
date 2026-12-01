@@ -16,7 +16,7 @@ public static class SockMatcher
     {
         var score = 0;
 
-        score += a.Pattern == b.Pattern ? PatternWeight : 0;
+        score += ComputePatternWeight(a, b);
         score += a.Color == b.Color ? ColorWeight : 0;
         score += a.Material == b.Material ? MaterialWeight : 0;
         score += Math.Max(0, SizeWeight - Math.Abs(a.Size - b.Size) * SizePenaltyPerPoint);
@@ -26,6 +26,11 @@ public static class SockMatcher
             score += MatchBonus;
 
         return score;
+    }
+
+    private static int ComputePatternWeight(Sock a, Sock b)
+    {
+        return a.Pattern == b.Pattern ? PatternWeight : 0;
     }
 
     public static bool IsPair(Sock a, Sock b) => ComputeCompatibilityScore(a, b) >= PerfectMatchScore;
