@@ -12,26 +12,37 @@ public static class SockMatcher
     private const int MatchBonus = 5;
     private const int PerfectMatchScore = 100;
 
+    public static bool IsPair(Sock a, Sock b) => ComputeCompatibilityScore(a, b) >= PerfectMatchScore;
+
     private static int ComputeCompatibilityScore(Sock a, Sock b)
     {
         var score = 0;
 
-        score += ComputePatternWeight(a, b);
-        score += a.Color == b.Color ? ColorWeight : 0;
-        score += a.Material == b.Material ? MaterialWeight : 0;
-        score += Math.Max(0, SizeWeight - Math.Abs(a.Size - b.Size) * SizePenaltyPerPoint);
-        score += Math.Max(0, WarmthWeight - Math.Abs(a.Warmth - b.Warmth) * WarmthPenaltyPerPoint);
-
-        if (a.Pattern == b.Pattern && a.Color == b.Color && a.Material == b.Material && a.Size == b.Size && a.Warmth == b.Warmth)
-            score += MatchBonus;
+        score += ComputePatternWeightScore(a, b);
+        score += ComputeColorWeightScore(a, b);
+        score += ComputeMaterialWeightScore(a, b);
+        score += ComputeSizePenaltyScore(a, b);
+        score += ComputeWarmthPenaltyScore(a, b);
+        score += ComputeBonusMatchScore(a, b);
 
         return score;
     }
 
-    private static int ComputePatternWeight(Sock a, Sock b)
-    {
-        return a.Pattern == b.Pattern ? PatternWeight : 0;
-    }
+    private static int ComputePatternWeightScore(Sock a, Sock b) 
+        => a.Pattern == b.Pattern ? PatternWeight : 0;
 
-    public static bool IsPair(Sock a, Sock b) => ComputeCompatibilityScore(a, b) >= PerfectMatchScore;
+    private static int ComputeColorWeightScore(Sock a, Sock b) 
+        => a.Color == b.Color ? ColorWeight : 0;
+
+    private static int ComputeMaterialWeightScore(Sock a, Sock b) 
+        => a.Material == b.Material ? MaterialWeight : 0;
+
+    private static int ComputeSizePenaltyScore(Sock a, Sock b) 
+        => Math.Max(0, SizeWeight - Math.Abs(a.Size - b.Size) * SizePenaltyPerPoint);
+
+    private static int ComputeWarmthPenaltyScore(Sock a, Sock b) 
+        => Math.Max(0, WarmthWeight - Math.Abs(a.Warmth - b.Warmth) * WarmthPenaltyPerPoint);
+
+    private static int ComputeBonusMatchScore(Sock a, Sock b) 
+        => a.Match(b) ? MatchBonus : 0;
 }
