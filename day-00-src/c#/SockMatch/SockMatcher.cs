@@ -16,19 +16,13 @@ public static class SockMatcher
     {
         var score = 0;
 
-        var samePattern = a.Pattern == b.Pattern;
-        var sameColor = a.Color == b.Color;
-        var sameMaterial = a.Material == b.Material;
-        var sameSize = a.Size == b.Size;
-        var sameWarmth = a.Warmth == b.Warmth;
-
-        score += samePattern ? PatternWeight : 0;
-        score += sameColor ? ColorWeight : 0;
-        score += sameMaterial ? MaterialWeight : 0;
+        score += a.Pattern == b.Pattern ? PatternWeight : 0;
+        score += a.Color == b.Color ? ColorWeight : 0;
+        score += a.Material == b.Material ? MaterialWeight : 0;
         score += Math.Max(0, SizeWeight - Math.Abs(a.Size - b.Size) * SizePenaltyPerPoint);
         score += Math.Max(0, WarmthWeight - Math.Abs(a.Warmth - b.Warmth) * WarmthPenaltyPerPoint);
 
-        if (samePattern && sameColor && sameMaterial && sameSize && sameWarmth)
+        if (a.Pattern == b.Pattern && a.Color == b.Color && a.Material == b.Material && a.Size == b.Size && a.Warmth == b.Warmth)
             score += MatchBonus;
 
         return score;
