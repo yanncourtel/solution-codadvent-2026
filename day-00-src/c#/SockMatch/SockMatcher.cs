@@ -14,19 +14,13 @@ public static class SockMatcher
 
     public static bool IsPair(Sock a, Sock b) => ComputeCompatibilityScore(a, b) >= PerfectMatchScore;
 
-    private static int ComputeCompatibilityScore(Sock a, Sock b)
-    {
-        var score = 0;
-
-        score += ComputePatternWeightScore(a, b);
-        score += ComputeColorWeightScore(a, b);
-        score += ComputeMaterialWeightScore(a, b);
-        score += ComputeSizePenaltyScore(a, b);
-        score += ComputeWarmthPenaltyScore(a, b);
-        score += ComputeBonusMatchScore(a, b);
-
-        return score;
-    }
+    private static int ComputeCompatibilityScore(Sock a, Sock b) 
+        => ComputePatternWeightScore(a, b)
+        + ComputeColorWeightScore(a, b)
+        + ComputeMaterialWeightScore(a, b)
+        + ComputeSizePenaltyScore(a, b)
+        + ComputeWarmthPenaltyScore(a, b)
+        + ComputeBonusMatchScore(a, b);
 
     private static int ComputePatternWeightScore(Sock a, Sock b) 
         => a.Pattern == b.Pattern ? PatternWeight : 0;
